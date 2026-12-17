@@ -1,4 +1,5 @@
 $ git log --oneline
+07738b7 Rendu projet J4-J5 : andre-louis
 9cd59d4 J4 : supervision Zabbix (install, agents, alertes), controle bascule, runbook, journal des erreurs
 e436665 Ajout du role monitoring : agent Zabbix 2 et cles cluster.nodes.online / cluster.vip.local
 1ea202b Secret cluster chiffre

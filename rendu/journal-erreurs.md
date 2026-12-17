@@ -16,6 +16,7 @@ Je n'ai pas tout réussi du premier coup. Voici les erreurs que j'ai rencontrée
 | 10 | 12h08 | panne détectée (2 problèmes) mais **rien dans alerts.log**, erreur `Media type disabled` | le type de média créé par l'API est **désactivé par défaut** | type de média activé, test refait : PROBLEM puis RESOLVED bien écrits |
 | 11 | 14h15 | pendant une bascule normale, « Split-brain suspecte » (17 s) et « VIP indisponible » (30 s) | la VIP n'a **aucun** porteur le temps que n2 la reprenne : faux positif, et mesure réelle du RTO (~30 s) | analysé dans `projet-controle.md` §4, amélioration proposée avec `max(...,#2)` |
 | 12 | 14h31 | `cd: /home/oreadeDownloadsrendu-J4: No such file or directory`, puis scp qui demande le mot de passe d'adm… vers adm | j'ai collé les commandes PowerShell dans la session SSH d'adm, au lieu d'un terminal Windows | Ctrl+C, nouvel onglet PowerShell (`PS C:\Users\…>`) |
+| 13 | 15h00 | `zabbix_get : Le terme « zabbix_get » n'est pas reconnu` | commande Linux tapée dans PowerShell (l'inverse de l'erreur 12) | retour dans la session SSH d'adm ; onglets renommés ADM / WINDOWS |
 
 **Ce que je retiens** :
 - Lire le message d'erreur **en entier** avant de réessayer : les erreurs 5, 6 et 7 sont la même famille (« je relance sans comprendre »).
