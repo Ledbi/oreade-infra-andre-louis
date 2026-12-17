@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+# Nombre de noeuds Pacemaker en ligne vus depuis ce noeud (attendu : 2)
+UserParameter=cluster.nodes.online,sudo -n /usr/sbin/crm_mon -1 --output-as=xml 2>/dev/null | grep -c 'online="true"' || true
+# 1 si ce noeud porte la VIP {{ oreade_vip }}, 0 sinon
+UserParameter=cluster.vip.local,ip -4 -o addr show | grep -c ' {{ oreade_vip }}/' || true

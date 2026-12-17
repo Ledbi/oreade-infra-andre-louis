@@ -1,0 +1,38 @@
+---
+- name: Depot Zabbix 7.0
+  ansible.builtin.apt:
+    deb: "{{ zabbix_release_url }}"
+
+- name: Agent Zabbix 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configuration principale de l'agent
+  ansible.builtin.template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Cles maison du cluster (UserParameter)
+  ansible.builtin.template:
+    src: oreade-cluster.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Droit sudo limite pour lire l'etat du cluster
+  ansible.builtin.copy:
+    content: "zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_mon -1 --output-as=xml\n"
+    dest: /etc/sudoers.d/zabbix-cluster
+    mode: "0440"
+    validate: visudo -cf %s
+
+- name: Agent demarre et active au boot
+  ansible.builtin.systemd:
+    name: zabbix-agent2
+    state: started
+    enabled: true
