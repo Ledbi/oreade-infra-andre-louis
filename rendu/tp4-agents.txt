@@ -1,0 +1,19 @@
+=== Lot 2 - agents Zabbix deployes par Ansible - 2026-12-17 11:53:28
+$ zabbix_get -s 192.168.56.11 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.11 -k cluster.vip.local
+0
+$ zabbix_get -s 192.168.56.12 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.12 -k cluster.vip.local
+1
+
+$ ansible-playbook site.yml (2e passage, idempotence)
+PLAY RECAP *********************************************************************
+n1                         : ok=17   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+n2                         : ok=17   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+e436665 Ajout du role monitoring : agent Zabbix 2 et cles cluster.nodes.online / cluster.vip.local
+1ea202b Secret cluster chiffre
+3678b17 OreadeTrack 1.1 - rolling update
+d272fad Role web Oreade - etat de reference v1.0

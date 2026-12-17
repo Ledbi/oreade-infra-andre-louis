@@ -1,0 +1,34 @@
+=== Lot 1 - installation du serveur Zabbix 7.0 sur adm - 2026-12-17 11:33:19
+
+$ ss -lntp (ports Zabbix, web, base)
+LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    users:(("nginx",pid=13606,fd=5),("nginx",pid=13605,
+LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*    users:(("zabbix_server",pid=13751,fd=10),("zabbix_s
+LISTEN 0      80         127.0.0.1:3306       0.0.0.0:*    users:(("mariadbd",pid=13329,fd=21))               
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=13608,fd=7))           
+LISTEN 0      4096            [::]:10051         [::]:*    users:(("zabbix_server",pid=13751,fd=11),("zabbix_s
+
+$ tail -n 20 /var/log/zabbix/zabbix_server.log
+ 13737:20261217:113247.737 server #42 started [availability manager #1]
+ 13672:20261217:113247.738 [discovery worker #1] thread started [discovery worker #1]
+ 13745:20261217:113247.744 server #44 started [odbc poller #1]
+ 13744:20261217:113247.748 server #43 started [trigger housekeeper #1]
+ 13749:20261217:113247.749 server #48 started [configuration syncer worker #1]
+ 13748:20261217:113247.752 server #47 started [snmp poller #1]
+ 13747:20261217:113247.753 server #46 started [agent poller #1]
+ 13750:20261217:113247.754 server #49 started [internal poller #1]
+ 13746:20261217:113247.758 server #45 started [http agent poller #1]
+ 13751:20261217:113247.758 server #50 started [proxy group manager #1]
+ 13748:20261217:113247.763 thread started
+ 13747:20261217:113247.763 thread started
+ 13746:20261217:113247.766 thread started
+ 13747:20261217:113248.775 enabling Zabbix agent checks on host "Zabbix server": interface became available
+ 13674:20261217:113249.655 item "Zabbix server:zabbix[process,vmware collector,avg,busy]" became not supported: No "vmware collector" processes started.
+ 13747:20261217:113249.759 Zabbix agent item "system.cpu.util[,system]" on host "Zabbix server" failed: first network error, wait for 15 seconds
+ 13675:20261217:113256.697 item "Zabbix server:zabbix[vmware,buffer,pused]" became not supported: No "vmware collector" processes started.
+ 13673:20261217:113258.815 item "Zabbix server:zabbix[process,report writer,avg,busy]" became not supported: No "report writer" processes started.
+ 13673:20261217:113259.822 item "Zabbix server:zabbix[process,report manager,avg,busy]" became not supported: No "report manager" processes started.
+ 13747:20261217:113304.765 resuming Zabbix agent checks on host "Zabbix server": connection restored
+
+$ comptage des tables de la base zabbix
+nb_tables
+203
