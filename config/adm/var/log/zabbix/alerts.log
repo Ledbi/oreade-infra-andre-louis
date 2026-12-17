@@ -1,0 +1,13 @@
+2026-12-17 12:05:41 | astreinte | TEST | test manuel du script
+2026-12-17 12:09:29 | astreinte | RESOLVED: Split-brain suspecte : la VIP n'a pas exactement un porteur | Hote: n1 | Severite: High | Resolu: 2026.12.17 12:09:28 | Duree: 1m 47s | Evenement: 114
+2026-12-17 12:09:38 | astreinte | RESOLVED: VIP OreadeTrack indisponible (service coupe pour les clients) | Hote: Zabbix server | Severite: Disaster | Resolu: 2026.12.17 12:09:38 | Duree: 2m 0s | Evenement: 113
+2026-12-17 12:14:29 | astreinte | PROBLEM: Split-brain suspecte : la VIP n'a pas exactement un porteur | Hote: n1 | Severite: High | Debut: 2026.12.17 12:14:28 | Evenement: 117
+2026-12-17 12:14:41 | astreinte | PROBLEM: VIP OreadeTrack indisponible (service coupe pour les clients) | Hote: Zabbix server | Severite: Disaster | Debut: 2026.12.17 12:14:41 | Evenement: 118
+2026-12-17 12:18:08 | astreinte | RESOLVED: VIP OreadeTrack indisponible (service coupe pour les clients) | Hote: Zabbix server | Severite: Disaster | Resolu: 2026.12.17 12:18:08 | Duree: 3m 27s | Evenement: 118
+2026-12-17 12:18:28 | astreinte | RESOLVED: Split-brain suspecte : la VIP n'a pas exactement un porteur | Hote: n1 | Severite: High | Resolu: 2026.12.17 12:18:28 | Duree: 4m 0s | Evenement: 117
+2026-12-17 14:15:08 | astreinte | PROBLEM: VIP OreadeTrack indisponible (service coupe pour les clients) | Hote: Zabbix server | Severite: Disaster | Debut: 2026.12.17 14:15:08 | Evenement: 132
+2026-12-17 14:15:12 | astreinte | PROBLEM: Split-brain suspecte : la VIP n'a pas exactement un porteur | Hote: n1 | Severite: High | Debut: 2026.12.17 14:15:11 | Evenement: 133
+2026-12-17 14:15:12 | astreinte | PROBLEM: Bascule OreadeTrack : la VIP a change de noeud (a verifier par l'astreinte) | Hote: n1 | Severite: Warning | Debut: 2026.12.17 14:15:11 | Evenement: 134
+2026-12-17 14:15:29 | astreinte | RESOLVED: Split-brain suspecte : la VIP n'a pas exactement un porteur | Hote: n1 | Severite: High | Resolu: 2026.12.17 14:15:28 | Duree: 17s | Evenement: 133
+2026-12-17 14:15:38 | astreinte | RESOLVED: VIP OreadeTrack indisponible (service coupe pour les clients) | Hote: Zabbix server | Severite: Disaster | Resolu: 2026.12.17 14:15:38 | Duree: 30s | Evenement: 132
+2026-12-17 14:20:20 | astreinte | RESOLVED: Bascule OreadeTrack : la VIP a change de noeud (a verifier par l'astreinte) | Hote: n1 | Severite: Warning | Resolu: 2026.12.17 14:20:20 | Duree: 5m 9s | Evenement: 134
